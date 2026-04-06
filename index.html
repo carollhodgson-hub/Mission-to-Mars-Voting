@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mission to Mars Voting Activity</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .role {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .role h3 {
+      margin: 0 0 10px 0;
+    }
+
+    .buttons button {
+      margin: 5px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .high { background: #4CAF50; color: white; }
+    .moderate { background: #FFC107; }
+    .low { background: #F44336; color: white; }
+
+    .selected {
+      outline: 3px solid black;
+    }
+
+    .summary {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🚀 Mission to Mars: Class Vote</h1>
+
+  <div class="summary">
+    <h2>Class Summary</h2>
+    <table id="summaryTable">
+      <thead>
+        <tr>
+          <th>Role</th>
+          <th>High</th>
+          <th>Moderate</th>
+          <th>Low</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div id="roles"></div>
+</div>
+
+<script>
+
+const roles = [
+"Single Mother who won a ticket",
+"Her eight-year-old son",
+"Mechanical Engineer",
+"Sanitation Engineer",
+"College Student",
+"Teacher",
+"Wealthy Entrepreneur",
+"President and CEO of Spaceship Corporation",
+"Podiatrist",
+"Famous Actor and Singer"
+];
+
+let data = {};
+
+roles.forEach(r => {
+  data[r] = {High:0, Moderate:0, Low:0, myVote:null};
+});
+
+function render() {
+  const container = document.getElementById("roles");
+  container.innerHTML = "";
+
+  roles.forEach(role => {
+
+    const div = document.createElement("div");
+    div.className = "role";
+
+    const title = document.createElement("h3");
+    title.innerText = role;
+
+    const btns = document.createElement("div");
+    btns.className = "buttons";
+
+    ["High","Moderate","Low"].forEach(level => {
+
+      const btn = document.createElement("button");
+      btn.innerText = level;
+
+      btn.className =
+        level === "High" ? "high" :
+        level === "Moderate" ? "moderate" : "low";
+
+      if(data[role].myVote === level){
+        btn.classList.add("selected");
+      }
+
+      btn.onclick = () => vote(role, level);
+
+      btns.appendChild(btn);
+    });
+
+    div.appendChild(title);
+    div.appendChild(btns);
+
+    container.appendChild(div);
+  });
+
+  updateTable();
+}
+
+function vote(role, level){
+
+  if(data[role].myVote){
+    data[role][data[role].myVote]--;
+  }
+
+  data[role][level]++;
+  data[role].myVote = level;
+
+  render();
+}
+
+function updateTable(){
+
+  const tbody = document.querySelector("#summaryTable tbody");
+  tbody.innerHTML = "";
+
+  roles.forEach(role => {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${role}</td>
+      <td>${data[role].High}</td>
+      <td>${data[role].Moderate}</td>
+      <td>${data[role].Low}</td>
+    `;
+
+    tbody.appendChild(row);
+  });
+}
+
+render();
+
+</script>
+
+</body>
+</html>
